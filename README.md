@@ -15,8 +15,9 @@ pip3 install -r requirements.txt
 
 ```bash
 cp .env.example .env
-# Edit .env and set your GROQ_API_KEY
-# Get a free key at: https://console.groq.com
+# Edit .env and set your GEMINI_API_KEY or GROQ_API_KEY
+# If using Gemini, set LLM_PROVIDER=gemini and LLM_MODEL=models/gemini-3.1-flash-lite
+# If using Groq, set LLM_PROVIDER=groq and LLM_MODEL=llama-3.3-70b-versatile
 ```
 
 ### 3. Run the server
@@ -87,10 +88,12 @@ The demo script:
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `GROQ_API_KEY` | — | **Required** for LLM generation |
+| `LLM_PROVIDER` | `gemini` | The LLM provider to use (`gemini` or `groq`) |
+| `GEMINI_API_KEY`| — | **Required** if LLM_PROVIDER=gemini |
+| `GROQ_API_KEY` | — | **Required** if LLM_PROVIDER=groq |
 | `DATABASE_URL` | `sqlite:///./ct200.db` | SQLite path |
 | `TINYDB_PATH` | `./ct200_nosql.json` | TinyDB JSON file path |
-| `LLM_MODEL` | `llama-3.3-70b-versatile` | Groq model name |
+| `LLM_MODEL` | `models/gemini-3.1-flash-lite` | Model name to use |
 
 ---
 
